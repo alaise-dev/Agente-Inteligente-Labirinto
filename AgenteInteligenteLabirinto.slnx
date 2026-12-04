@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AgenteInteligenteLabirinto.Tests/AgenteInteligenteLabirinto.Tests..csproj" />
+  <Project Path="AgenteInteligenteLabirinto/AgenteInteligenteLabirinto.csproj" />
+</Solution>
