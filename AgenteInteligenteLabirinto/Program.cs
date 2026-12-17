@@ -13,6 +13,9 @@ Console.WriteLine("==================================");
 
 Console.WriteLine("Projeto iniciado com sucesso!");
 Console.WriteLine("Ambiente do labirinto criado!");
+Console.WriteLine();
+Console.WriteLine("Labirinto inicial:");
+ambiente.ExibirLabirinto(agente.PosicaoAtual); 
 
 Console.WriteLine(
     $"Posição inicial: Linha {agente.PosicaoAtual.Linha}, Coluna {agente.PosicaoAtual.Coluna}");
@@ -45,6 +48,7 @@ for (int i = 0; i < 20; i++)
 
     Console.WriteLine(
         $"Movimento: {acao} | Posição: ({agente.PosicaoAtual.Linha}, {agente.PosicaoAtual.Coluna})");
+          ambiente.ExibirLabirinto(agente.PosicaoAtual);
 
     if (ambiente.VerificarSeChegouNaSaida(agente.PosicaoAtual))
     {

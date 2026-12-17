@@ -94,5 +94,47 @@ namespace AgenteInteligenteLabirinto
             return -1;
         }
 
+        // Mostra o labirinto no terminal
+        public void ExibirLabirinto(Posicao posicaoAgente)
+        {
+            Console.WriteLine();
+
+            for (int linha = 0; linha < Labirinto.GetLength(0); linha++)
+            {
+                for (int coluna = 0; coluna < Labirinto.GetLength(1); coluna++)
+                {
+                    if (linha == posicaoAgente.Linha &&
+                        coluna == posicaoAgente.Coluna &&
+                        linha == Saida.Linha &&
+                        coluna == Saida.Coluna)
+                    {
+                        Console.Write(" X ");
+                    }
+                    else if (linha == posicaoAgente.Linha &&
+                             coluna == posicaoAgente.Coluna)
+                    {
+                        Console.Write(" A ");
+                    }
+                    else if (linha == Saida.Linha &&
+                             coluna == Saida.Coluna)
+                    {
+                        Console.Write(" E ");
+                    }
+                    else if (Labirinto[linha, coluna] == 1)
+                    {
+                        Console.Write(" # ");
+                    }
+                    else
+                    {
+                        Console.Write(" . ");
+                    }
+                }
+
+                // Pula para a próxima linha do labirinto
+                Console.WriteLine();
+            }
+
+            Console.WriteLine();
+        }
     }
 }
