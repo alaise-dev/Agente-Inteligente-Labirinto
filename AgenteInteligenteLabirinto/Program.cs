@@ -7,15 +7,32 @@ Agente agente = new Agente(posicaoInicial);
 
 Ambiente ambiente = new Ambiente();
 
+// Testa um movimento inválido
+Agente agenteTeste = new Agente(new Posicao(0, 0));
+
+bool movimentoValido = ambiente.MoverAgente(
+    agenteTeste,
+    Acao.Cima);
+
+int recompensa = ambiente.CalcularRecompensa(
+    false,
+    movimentoValido);
+
+Console.WriteLine("Teste de movimento inválido:");
+Console.WriteLine($"Movimento válido: {movimentoValido}");
+Console.WriteLine($"Recompensa recebida: {recompensa}");
+Console.WriteLine();
+
 Console.WriteLine("==================================");
 Console.WriteLine(" AGENTE INTELIGENTE - LABIRINTO");
 Console.WriteLine("==================================");
 
 Console.WriteLine("Projeto iniciado com sucesso!");
 Console.WriteLine("Ambiente do labirinto criado!");
+
 Console.WriteLine();
 Console.WriteLine("Labirinto inicial:");
-ambiente.ExibirLabirinto(agente.PosicaoAtual); 
+ambiente.ExibirLabirinto(agente.PosicaoAtual);
 
 Console.WriteLine(
     $"Posição inicial: Linha {agente.PosicaoAtual.Linha}, Coluna {agente.PosicaoAtual.Coluna}");
@@ -48,7 +65,8 @@ for (int i = 0; i < 20; i++)
 
     Console.WriteLine(
         $"Movimento: {acao} | Posição: ({agente.PosicaoAtual.Linha}, {agente.PosicaoAtual.Coluna})");
-          ambiente.ExibirLabirinto(agente.PosicaoAtual);
+
+    ambiente.ExibirLabirinto(agente.PosicaoAtual);
 
     if (ambiente.VerificarSeChegouNaSaida(agente.PosicaoAtual))
     {
